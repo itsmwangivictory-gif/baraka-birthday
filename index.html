@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Baraka's Birthday Surprise</title>
+  <style>
+    body { 
+      background-color: pink; 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      overflow-x: hidden;
+    }
+    h1 { color: white; margin-top: 50px; }
+    #hearts { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+    .heart { position: absolute; font-size: 24px; color: red; animation: float 5s linear infinite; }
+    @keyframes float { 0% { transform: translateY(100vh); } 100% { transform: translateY(-50px); } }
+    #message { margin-top: 30px; font-size: 20px; color: #fff; }
+    #countdown { font-size: 24px; margin-top: 20px; color: white; }
+    #secret { margin-top: 20px; }
+    input { padding: 5px; font-size: 16px; }
+    button { padding: 5px 10px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday, Baraka! 💖</h1>
+  
+  <!-- Floating Hearts -->
+  <div id="hearts"></div>
+  
+  <!-- Countdown to March 1 -->
+  <div id="countdown"></div>
+
+  <!-- Typed Love Message -->
+  <div id="message"></div>
+
+  <!-- Secret Code Input -->
+  <div id="secret">
+    <input type="text" id="code" placeholder="Enter secret code">
+    <button onclick="checkCode()">Unlock</button>
+    <div id="secretMessage" style="margin-top:10px;"></div>
+  </div>
+
+  <!-- Background Music (autoplay, hidden controls) -->
+  <audio id="music" src="music.mp3" autoplay loop></audio>
+
+<script>
+  // Floating hearts
+  const heartsContainer = document.getElementById('hearts');
+  for(let i=0;i<20;i++){
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.textContent = '❤️';
+    heartsContainer.appendChild(heart);
+  }
+
+  // Countdown
+  const countdown = document.getElementById('countdown');
+  const birthday = new Date('March 1, 2026 00:00:00').getTime();
+  setInterval(function(){
+    const now = new Date().getTime();
+    const distance = birthday - now;
+    if(distance < 0){
+      countdown.innerHTML = "🎉 It's your birthday, Baraka! 🎉";
+      return;
+    }
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+    countdown.innerHTML = `Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+
+  // Typed love message
+  const messageEl = document.getElementById('message');
+  const message = "Baraka, I love you so much! 💖 Happy Birthday in advance!";
+  let index = 0;
+  function typeMessage(){
+    if(index < message.length){
+      messageEl.innerHTML += message.charAt(index);
+      index++;
+      setTimeout(typeMessage, 100);
+    }
+  }
+  typeMessage();
+
+  // Secret code
+  function checkCode(){
+    const codeInput = document.getElementById('code').value;
+    const secretMessage = document.getElementById('secretMessage');
+    if(codeInput === "Vickie&Baraka"){
+      secretMessage.innerHTML = "🎁 Surprise! I love you forever! 💖";
+      // Optional: add confetti or animation here
+    } else {
+      secretMessage.innerHTML = "❌ Wrong code, try again!";
+    }
+  }
+</script>
+</body>
+</html>
